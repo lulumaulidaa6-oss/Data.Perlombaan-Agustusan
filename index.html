@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Lomba Agustusan</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo">LOMBA AGUSTUSAN</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="index.html" class="nav-item active">
+                            <i class="material-icons">home</i>
+                            <span>Beranda</span>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="index.html" class="nav-item dropdown-toggle">
+                            <i class="material-icons">emoji_events</i>
+                            <span>Data Lomba</span>
+                            <i class="material-icons dropdown-icon">arrow_drop_down</i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="kelas10.html">Kelas 10</a></li>
+                            <li><a href="kelas11.html">Kelas 11</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="pengaturan.html" class="nav-item">
+                            <i class="material-icons">settings</i>
+                            <span>Pengaturan</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="hamburger-btn" id="hamburgerBtn">
+                        <i class="material-icons">menu</i>
+                    </button>
+                    <span class="logo-mobile">Lomba 17an</span>
+                </div>
+                <div class="header-right">
+                    <div class="profile">
+                        <img src="https://via.placeholder.com/40/4a90e2/ffffff?text=U" alt="Profile Picture" class="profile-pic">
+                        <span> </span>
+                        <i class="material-icons">arrow_drop_down</i>
+                    </div>
+                </div>
+            </header>
+            
+            <section class="dashboard-section">
+                <h1>Selamat Datang, Semangat Merah Putih! </h1>
+                <p>Monitor dan kelola data perlombaan 17 Agustusan SMKN 1 Ciomas.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Tim (Kelas 10)</h3>
+                        <p>11</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Tim (Kelas 11)</h3>
+                        <p>10</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Jumlah Lomba Aktif</h3>
+                        <p>3</p>
+                    </div>
+                </div>
+
+                <div class="search-section">
+                    <h2>Cari Data Lomba</h2>
+                    <input type="text" id="searchInput" placeholder="Data siswa kelas 10 daan kelas 11">
+                    <div id="searchResults"></div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p>&copy; 2025 Smkn1Ciomas. All Rights Reserved.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form id="modalLoginForm">
+                <label for="modalUsername">Username</label>
+                <input type="text" id="modalUsername" required>
+                <label for="modalPassword">Password</label>
+                <input type="password" id="modalPassword" required>
+                <button type="submit">Login</button>
+            </form>
+            <div id="modalErrorMessage" class="error-message"></div>
+        </div>
+    </div>
+
+    <script>
+        // Load theme on page load and apply to all relevant pages
+        function applyTheme() {
+            const theme = localStorage.getItem('theme') || 'dark';
+            if (theme === 'light') {
+                document.body.classList.add('light');
+            } else {
+                document.body.classList.remove('light');
+            }
+        }
+
+        // Toggle theme and save to localStorage
+        function toggleTheme() {
+            if (document.body.classList.contains('light')) {
+                document.body.classList.remove('light');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.add('light');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Add event listener to theme toggle button if exists
+        document.addEventListener('DOMContentLoaded', () => {
+            applyTheme();
+
+            // Add event listener for dropdown toggle
+            document.querySelector('.dropdown-toggle').addEventListener('click', function(e) {
+                e.preventDefault();
+                this.parentNode.classList.toggle('active');
+            });
+
+            // Profile click to show login modal
+            document.querySelector('.profile').addEventListener('click', function() {
+                document.getElementById('loginModal').style.display = 'block';
+            });
+
+            // Close modal
+            document.querySelector('.close').addEventListener('click', function() {
+                document.getElementById('loginModal').style.display = 'none';
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target == document.getElementById('loginModal')) {
+                    document.getElementById('loginModal').style.display = 'none';
+                }
+            });
+
+            // Login form submit
+            document.getElementById('modalLoginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('modalUsername').value;
+                const password = document.getElementById('modalPassword').value;
+                const errorDiv = document.getElementById('modalErrorMessage');
+
+                if (username === 'admin' && password === 'admin123') {
+                    localStorage.setItem('profileName', '');
+                    localStorage.setItem('profilePic', 'https://via.placeholder.com/40/4a90e2/ffffff?text=U');
+                    document.getElementById('loginModal').style.display = 'none';
+                    location.reload();
+                } else {
+                    errorDiv.textContent = 'Username atau password salah.';
+                }
+            });
+
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', function() {
+                const query = this.value.toLowerCase().trim();
+                if (query.length > 0) {
+                    searchData(query);
+                } else {
+                    document.getElementById('searchResults').innerHTML = '';
+                }
+            });
+        });
+
+        function searchData(query) {
+            const resultsDiv = document.getElementById('searchResults');
+            resultsDiv.innerHTML = '<p>Mencari...</p>';
+
+            const dataKelas10 = JSON.parse(localStorage.getItem('dataKelas')) || [];
+            const dataKelas11 = JSON.parse(localStorage.getItem('dataKelas11')) || [];
+
+            const results = [];
+
+            // Search in Kelas 10
+            dataKelas10.forEach(item => {
+                const itemText = Object.values(item).join(' ').toLowerCase();
+                if (itemText.includes(query)) {
+                    results.push({
+                        name: item.kelas + ' (' + [item.makanKerupuk, item.karung, item.lari].join(', ') + ')',
+                        class: 'Kelas 10',
+                        link: 'kelas10.html'
+                    });
+                }
+            });
+
+            // Search in Kelas 11
+            dataKelas11.forEach(item => {
+                const itemText = Object.values(item).join(' ').toLowerCase();
+                if (itemText.includes(query)) {
+                    results.push({
+                        name: item.kelas + ' (' + [item.makanKerupuk, item.karung, item.lari].join(', ') + ')',
+                        class: 'Kelas 11',
+                        link: 'kelas11.html'
+                    });
+                }
+            });
+
+            if (results.length > 0) {
+                resultsDiv.innerHTML = results.map(result =>
+                    `<p><a href="${result.link}" target="_blank">${result.name} - ${result.class}</a></p>`
+                ).join('');
+            } else {
+                resultsDiv.innerHTML = '<p>Tidak ada hasil ditemukan.</p>';
+            }
+        }
+
+        // Contoh sederhana untuk toggle sidebar di mobile
+        // Ini perlu tombol toggle di header untuk fungsi penuh
+
+        // Hamburger menu toggle for mobile
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const sidebar = document.querySelector('.sidebar');
+
+        hamburgerBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Kelas 10 - Lomba Agustusan</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo">LOMBA AGUSTUSAN</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="index.html" class="nav-item">
+                            <i class="material-icons">home</i>
+                            <span>Beranda</span>
+                        </a>
+                    </li>
+                    <li class="dropdown active">
+                        <a href="index.html" class="nav-item dropdown-toggle">
+                            <i class="material-icons">emoji_events</i>
+                            <span>Data Lomba</span>
+                            <i class="material-icons dropdown-icon">arrow_drop_down</i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="kelas10.html" class="active">Kelas 10</a></li>
+                            <li><a href="kelas11.html">Kelas 11</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="pengaturan.html" class="nav-item">
+                            <i class="material-icons">settings</i>
+                            <span>Pengaturan</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <span class="logo-mobile">Lomba 17an</span>
+                </div>
+                <div class="header-right">
+                    <div class="profile">
+                        <img src="https://via.placeholder.com/40/4a90e2/ffffff?text=U" alt="Profile Picture" class="profile-pic">
+                        <span>Admin Ujang</span>
+                        <i class="material-icons">arrow_drop_down</i>
+                    </div>
+                </div>
+            </header>
+
+            <section class="data-section">
+                <h1>Data Kelas 10</h1>
+                <p>Daftar kelas 10 yang mengikuti perlombaan Agustusan.</p>
+
+                <div class="search-section">
+                    <h2>Cari Data Kelas 10</h2>
+                    <input type="text" id="searchInput" placeholder="Cari nama siswa...">
+                    <div id="searchResults"></div>
+                </div>
+
+                <div class="add-form">
+                    <h2>Tambah Kelas Baru</h2>
+                    <input type="text" id="newKelas" placeholder="Nama Kelas (e.g., 10 PPLG 4)" required>
+                    <input type="text" id="newMakan" placeholder="Peserta Makan Kerupuk" required>
+                    <input type="text" id="newKarung" placeholder="Peserta Karung" required>
+                    <input type="text" id="newLari" placeholder="Peserta Lari 10 meter" required>
+                    <button onclick="addRow()">Tambah</button>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Kelas</th>
+                            <th>Makan Kerupuk</th>
+                            <th>Karung</th>
+                            <th>Lari 10 meter</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data will be populated by JS -->
+                    </tbody>
+                </table>
+            </section>
+
+            <footer class="footer">
+                <p>&copy; 2025 Smkn1Ciomas. All Rights Reserved.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        document.querySelector('.dropdown-toggle').addEventListener('click', function(e) {
+            e.preventDefault();
+            this.parentNode.classList.toggle('active');
+        });
+
+        // Contoh sederhana untuk toggle sidebar di mobile
+        // Ini perlu tombol toggle di header untuk fungsi penuh
+
+        // Load theme on page load
+        function applyTheme() {
+            const theme = localStorage.getItem('theme') || 'dark';
+            if (theme === 'light') {
+                document.body.classList.add('light');
+            } else {
+                document.body.classList.remove('light');
+            }
+        }
+
+        // Load settings
+        window.addEventListener('DOMContentLoaded', function() {
+            applyTheme();
+
+            // Dropdown toggle
+            document.querySelector('.dropdown-toggle').addEventListener('click', function(e) {
+                e.preventDefault();
+                this.parentNode.classList.toggle('active');
+            });
+
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', function() {
+                const query = this.value.toLowerCase().trim();
+                filterTable(query);
+            });
+        });
+
+        // Data Kelas 10
+        let dataKelas = JSON.parse(localStorage.getItem('dataKelas')) || [
+            {kelas: '10 PPLG 1', makanKerupuk: 'Keyla', karung: 'Arka', lari: 'Harry'},
+            {kelas: '10 PPLG 2', makanKerupuk: 'Ilona', karung: 'Bara', lari: 'Abimana'},
+            {kelas: '10 PPLG 3', makanKerupuk: 'Kairo', karung: 'Devan', lari: 'Aksa'},
+            {kelas: '10 Animasi 1', makanKerupuk: 'Lia', karung: 'Desi', lari: 'Fathur'},
+            {kelas: '10 Animasi 2', makanKerupuk: 'Lala', karung: 'Lili', lari: 'Lulu'},
+            {kelas: '10 BCF 1', makanKerupuk: 'Zahra', karung: 'Putri', lari: 'Reyhan'},
+            {kelas: '10 BCF 2', makanKerupuk: 'Yasmin', karung: 'Rama', lari: 'Wildan'},
+            {kelas: '10 Otomotif 1', makanKerupuk: 'Agus', karung: 'Putra', lari: 'Dion'},
+            {kelas: '10 Otomotif 2', makanKerupuk: 'Ahmad', karung: 'Vian', lari: 'Deni'},
+            {kelas: '10 TPFL 1', makanKerupuk: 'Alzi', karung: 'Aidan', lari: 'Ali'},
+            {kelas: '10 TPFL 2', makanKerupuk: 'Zidan', karung: 'Fikri', lari: 'Deva'}
+        ];
+
+        function saveData() {
+            localStorage.setItem('dataKelas', JSON.stringify(dataKelas));
+        }
+
+        function renderTable(filter = '') {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+            const filteredData = filter ? dataKelas.filter(item =>
+                Object.values(item).some(value =>
+                    value.toLowerCase().includes(filter.toLowerCase())
+                )
+            ) : dataKelas;
+            filteredData.forEach((item, index) => {
+                const originalIndex = dataKelas.indexOf(item);
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.kelas}</td>
+                    <td>${item.makanKerupuk}</td>
+                    <td>${item.karung}</td>
+                    <td>${item.lari}</td>
+                    <td>
+                        <button onclick="editRow(${originalIndex})">Edit</button>
+                        <button onclick="deleteRow(${originalIndex})">Hapus</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function filterTable(query) {
+            renderTable(query);
+        }
+
+        function addRow() {
+            const kelas = document.getElementById('newKelas').value.trim();
+            const makan = document.getElementById('newMakan').value.trim();
+            const karung = document.getElementById('newKarung').value.trim();
+            const lari = document.getElementById('newLari').value.trim();
+            if (kelas && makan && karung && lari) {
+                dataKelas.push({kelas, makanKerupuk: makan, karung, lari});
+                saveData();
+                renderTable();
+                // Clear inputs
+                document.getElementById('newKelas').value = '';
+                document.getElementById('newMakan').value = '';
+                document.getElementById('newKarung').value = '';
+                document.getElementById('newLari').value = '';
+            } else {
+                alert('Semua field harus diisi!');
+            }
+        }
+
+        function editRow(index) {
+            const row = document.getElementById('tableBody').rows[index];
+            const cells = row.cells;
+            const original = dataKelas[index];
+            cells[0].innerHTML = `<input type="text" value="${original.kelas}">`;
+            cells[1].innerHTML = `<input type="text" value="${original.makanKerupuk}">`;
+            cells[2].innerHTML = `<input type="text" value="${original.karung}">`;
+            cells[3].innerHTML = `<input type="text" value="${original.lari}">`;
+            cells[4].innerHTML = `
+                <button onclick="saveEdit(${index})">Simpan</button>
+                <button onclick="cancelEdit(${index})">Batal</button>
+            `;
+        }
+
+        function saveEdit(index) {
+            const row = document.getElementById('tableBody').rows[index];
+            const inputs = row.querySelectorAll('input');
+            dataKelas[index] = {
+                kelas: inputs[0].value.trim(),
+                makanKerupuk: inputs[1].value.trim(),
+                karung: inputs[2].value.trim(),
+                lari: inputs[3].value.trim()
+            };
+            saveData();
+            renderTable();
+        }
+
+        function cancelEdit(index) {
+            renderTable();
+        }
+
+        function deleteRow(index) {
+            if (confirm('Yakin ingin menghapus data ini?')) {
+                dataKelas.splice(index, 1);
+                saveData();
+                renderTable();
+            }
+        }
+
+        // Initial render
+        renderTable();
+    </script>
+</body>
+</html>
